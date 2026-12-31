@@ -26,6 +26,6 @@ CREATE TABLE IF NOT EXISTS pageview_agg (
     UNIQUE (window_start, page_url)
 );
 
-CREATE INDEX idx_pageviews_timestamp ON pageviews (event_timestamp DESC);
-CREATE INDEX idx_pageviews_country ON pageviews (country);
-CREATE INDEX idx_agg_window ON pageview_agg (window_start, window_end);
+CREATE INDEX IF NOT EXISTS idx_pageviews_timestamp ON pageviews (event_timestamp DESC);
+CREATE INDEX IF NOT EXISTS idx_pageviews_country ON pageviews (country);
+CREATE INDEX IF NOT EXISTS idx_agg_window ON pageview_agg (window_start, window_end);
